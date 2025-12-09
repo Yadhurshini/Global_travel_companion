@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Travel Companion</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3498db;
+            --secondary: #2ecc71;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+            --gray: #95a5a6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .logo i {
+            font-size: 1.8rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 1px solid white;
+            color: white;
+        }
+        
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 3rem 0;
+            background: url('https://images.unsplash.com/photo-1469474968028-56623f02e42e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            color: white;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .search-box {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+            font-size: 1rem;
+        }
+        
+        .search-btn {
+            padding: 12px 20px;
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+        }
+        
+        .main-content {
+            padding: 3rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--dark);
+        }
+        
+        .card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+        
+        .card-header {
+            background: var(--primary);
+            color: white;
+            padding: 1rem;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .card-body {
+            padding: 1.5rem;
+        }
+        
+        .country-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 2rem;
+        }
+        
+        .country-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .country-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .country-flag {
+            height: 160px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .country-info {
+            padding: 1rem;
+        }
+        
+        .country-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .safety-score {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        
+        .score-high {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        .score-medium {
+            background-color: #fff3e0;
+            color: #ef6c00;
+        }
+        
+        .score-low {
+            background-color: #ffebee;
+            color: #c62828;
+        }
+        
+        .weather-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+        }
+        
+        .weather-temp {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .history-list {
+            list-style: none;
+        }
+        
+        .history-item {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .history-item:last-child {
+            border-bottom: none;
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        .login-container {
+            max-width: 400px;
+            margin: 3rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .login-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #db4437;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            margin-top: 1rem;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .country-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-globe-americas"></i>
+                <span>Global Travel Companion</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active">Home</a></li>
+                    <li><a href="#">Explore</a></li>
+                    <li><a href="#">History</a></li>
+                    <li><a href="#">About</a></li>
+                </ul>
+            </nav>
+            <div class="user-section">
+                <div id="user-info" class="hidden">
+                    <span id="user-name"></span>
+                    <button id="logout-btn" class="btn btn-outline">Logout</button>
+                </div>
+                <div id="login-prompt">
+                    <button id="login-btn" class="btn btn-outline">Login with Google</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Explore the World with Confidence</h1>
+            <p>Get comprehensive travel information including safety scores, weather data, and country details for your next adventure.</p>
+            <div class="search-box">
+                <input type="text" id="country-search" class="search-input" placeholder="Enter country code only...">
+                <button id="search-btn" class="search-btn"><i class="fas fa-search"></i> Search</button>
+            </div>
+        </div>
+    </section>
+
+    <main class="container main-content">
+        <div id="login-required" class="login-container hidden">
+            <h2>Login Required</h2>
+            <p>Please login with Google to access travel information and save your search history.</p>
+            <a href="#" id="google-login-btn" class="login-btn">
+                <i class="fab fa-google"></i> Sign in with Google
+            </a>
+        </div>
+
+        <div id="travel-data" class="hidden">
+            <h2 class="section-title">Travel Information</h2>
+            
+            <div class="card">
+                <div class="card-header">
+                    <span id="country-name">Country Name</span>
+                    <span id="safety-badge" class="safety-score score-high">Safety: 4/5</span>
+                </div>
+                <div class="card-body">
+                    <div class="country-details">
+                        <div class="detail-row">
+                            <div class="detail-item">
+                                <strong>Capital:</strong> <span id="country-capital">N/A</span>
+                            </div>
+                            <div class="detail-item">
+                                <strong>Population:</strong> <span id="country-population">N/A</span>
+                            </div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-item">
+                                <strong>Currency:</strong> <span id="country-currency">N/A</span>
+                            </div>
+                            <div class="detail-item">
+                                <strong>Language:</strong> <span id="country-language">N/A</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="weather-info">
+                        <i id="weather-icon" class="fas fa-sun"></i>
+                        <div class="weather-temp" id="weather-temp">25°C</div>
+                        <div class="weather-desc" id="weather-desc">Sunny</div>
+                    </div>
+                </div>
+            </div>
+            
+            <h2 class="section-title">Recent Searches</h2>
+            <div class="card">
+                <div class="card-header">
+                    Your Search History
+                </div>
+                <div class="card-body">
+                    <ul id="history-list" class="history-list">
+                        <li class="history-item">No recent searches</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Global Travel Companion. All rights reserved.</p>
+        </div>
+    </footer>
+
+   <script>
+  // ======= DOM Elements =======
+  const loginPrompt = document.getElementById('login-prompt');
+  const userInfo = document.getElementById('user-info');
+  const userName = document.getElementById('user-name');
+  const loginBtn = document.getElementById('login-btn');
+  const logoutBtn = document.getElementById('logout-btn');
+  const googleLoginBtn = document.getElementById('google-login-btn');
+  const loginRequired = document.getElementById('login-required');
+  const travelData = document.getElementById('travel-data');
+  const countrySearch = document.getElementById('country-search');
+  const searchBtn = document.getElementById('search-btn');
+  const historyList = document.getElementById('history-list');
+
+  // Country elements
+  const countryNameEl = document.getElementById('country-name');
+  const safetyBadgeEl = document.getElementById('safety-badge');
+  const countryCapitalEl = document.getElementById('country-capital');
+  const countryPopulationEl = document.getElementById('country-population');
+  const countryCurrencyEl = document.getElementById('country-currency');
+  const countryLanguageEl = document.getElementById('country-language');
+  const weatherIconEl = document.getElementById('weather-icon');
+  const weatherTempEl = document.getElementById('weather-temp');
+  const weatherDescEl = document.getElementById('weather-desc');
+
+  // ======= App State =======
+  let currentUser = null; // {id, displayName, token}
+
+  // ======= Initialize App =======
+  function initApp() {
+    // Check URL for token after Google login
+    const params = new URLSearchParams(window.location.search);
+    const token = params.get('token');
+    const user = params.get('user');
+
+    if (token && user) {
+      currentUser = JSON.parse(decodeURIComponent(user));
+      currentUser.token = token;
+      updateUI();
+      loadHistory();
+      // Remove query params
+      window.history.replaceState({}, document.title, "/");
+    }
+
+    // Event listeners
+    loginBtn.addEventListener('click', () => window.location.href = 'http://localhost:5000/auth/google');
+    googleLoginBtn.addEventListener('click', e => {
+      e.preventDefault();
+      window.location.href = 'http://localhost:5000/auth/google';
+    });
+    logoutBtn.addEventListener('click', () => window.location.href = 'http://localhost:5000/logout');
+
+    searchBtn.addEventListener('click', searchCountry);
+    countrySearch.addEventListener('keypress', e => {
+      if (e.key === 'Enter') searchCountry();
+    });
+
+    updateUI();
+  }
+
+  // ======= Update UI =======
+  function updateUI() {
+    const loggedIn = currentUser && currentUser.token;
+    if (loggedIn) {
+      loginPrompt.classList.add('hidden');
+      userInfo.classList.remove('hidden');
+      loginRequired.classList.add('hidden');
+      travelData.classList.remove('hidden');
+      userName.textContent = currentUser.displayName;
+    } else {
+      loginPrompt.classList.remove('hidden');
+      userInfo.classList.add('hidden');
+      loginRequired.classList.remove('hidden');
+      travelData.classList.add('hidden');
+    }
+  }
+
+  // ======= Search Country =======
+async function searchCountry() {
+  const countryCode = countrySearch.value.trim();
+  if (!countryCode) return;
+
+  if (!currentUser || !currentUser.token) {
+    loginRequired.classList.remove('hidden');
+    return;
+  }
+
+  try {
+    const res = await fetch('http://localhost:5000/api/travel-data', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-API-Key': 'my_secret_app_key_123' // must match backend .env
+      },
+      body: JSON.stringify({ countryCode, userId: "anonymous" })
+    });
+
+    if (!res.ok) {
+      const err = await res.json();
+      throw new Error(err.error || 'Failed to fetch travel data');
+    }
+
+    const data = await res.json();
+    displayCountryData(data);
+    addToHistory(data.country, data.countryCode);
+
+  } catch (err) {
+    console.error(err);
+    alert('Error: ' + err.message);
+  }
+}
+
+  // ======= Display Country Data =======
+  function displayCountryData(data) {
+    countryNameEl.textContent = data.country;
+    safetyBadgeEl.textContent = `Safety: ${data.safetyScore}/5`;
+
+    if (data.safetyScore >= 4) safetyBadgeEl.className = 'safety-score score-high';
+    else if (data.safetyScore >= 3) safetyBadgeEl.className = 'safety-score score-medium';
+    else safetyBadgeEl.className = 'safety-score score-low';
+
+    countryCapitalEl.textContent = data.countryInfo.capital;
+    countryPopulationEl.textContent = data.countryInfo.population.toLocaleString();
+    countryCurrencyEl.textContent = data.countryInfo.currency;
+    countryLanguageEl.textContent = data.countryInfo.language;
+
+    weatherTempEl.textContent = `${Math.round(data.weather.main.temp)}°C`;
+    weatherDescEl.textContent = data.weather.weather[0].description;
+
+    const iconCode = data.weather.weather[0].icon;
+    weatherIconEl.className = `fas ${getWeatherIcon(iconCode)}`;
+  }
+
+  // ======= Weather Icon Mapping =======
+  function getWeatherIcon(iconCode) {
+    if (iconCode.includes('01')) return 'fa-sun';
+    if (iconCode.includes('02')) return 'fa-cloud-sun';
+    if (iconCode.includes('03') || iconCode.includes('04')) return 'fa-cloud';
+    if (iconCode.includes('09') || iconCode.includes('10')) return 'fa-cloud-rain';
+    if (iconCode.includes('11')) return 'fa-bolt';
+    if (iconCode.includes('13')) return 'fa-snowflake';
+    if (iconCode.includes('50')) return 'fa-smog';
+    return 'fa-cloud';
+  }
+
+  // ======= Load Travel History =======
+  async function loadHistory() {
+    if (!currentUser || !currentUser.token) return;
+
+    try {
+      const res = await fetch('http://localhost:5000/api/travel-history', {
+        headers: {
+          'Authorization': `Bearer ${currentUser.token}`
+        }
+      });
+
+      if (!res.ok) {
+        const err = await res.json();
+        throw new Error(err.error || 'Failed to fetch history');
+      }
+
+      const history = await res.json();
+      historyList.innerHTML = history.length ? '' : '<li class="history-item">No recent searches</li>';
+
+      history.forEach(item => {
+        const li = document.createElement('li');
+        li.className = 'history-item';
+        li.innerHTML = `
+          <div><strong>${item.country}</strong> (${item.countryCode})</div>
+          <div>${new Date(item.timestamp).toLocaleDateString()}</div>
+        `;
+        historyList.appendChild(li);
+      });
+
+    } catch (err) {
+      console.error(err);
+    }
+  }
+
+  // ======= Add History (UI only) =======
+  function addToHistory(country, code) {
+    const today = new Date().toISOString().split('T')[0];
+    const li = document.createElement('li');
+    li.className = 'history-item';
+    li.innerHTML = `<div><strong>${country}</strong> (${code})</div><div>${today}</div>`;
+    historyList.prepend(li);
+  }
+
+  // ======= Initialize =======
+  document.addEventListener('DOMContentLoaded', initApp);
+</script>
+
+    <script src="pkce.js"></script>
+    <script src="index.js"></script>
+</body>
+</html>
